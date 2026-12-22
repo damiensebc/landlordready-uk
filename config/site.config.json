@@ -1,0 +1,113 @@
+{
+  "brand": "LandlordReady UK",
+  "tagline": "England National Landlord Database Deadlines & 2027/28 Property Tax (24%/44%/49%) Calculator",
+  "siteUrl": "https://damiensebc.github.io/landlordready-uk",
+  "basePath": "/landlordready-uk",
+  "lastUpdated": "2026-12-22",
+  "indexNowKey": "b8e3d21c9a404f7682c5d19e3a74f902",
+  "payhipStoreUrl": "https://payhip.com/QuarterKitUK",
+  "packTier1Name": "LandlordReady UK 2027 Compliance Pack",
+  "packTier1PriceGbp": 39,
+  "packTier1LaunchPriceGbp": 29,
+  "packTier1CheckoutUrl": "https://payhip.com/QuarterKitUK",
+  "packTier2Name": "LandlordReady UK Portfolio & SPV Suite",
+  "packTier2PriceGbp": 99,
+  "packTier2LaunchPriceGbp": 69,
+  "packTier2CheckoutUrl": "https://payhip.com/QuarterKitUK",
+  "packTier3Name": "LandlordReady UK Letting Agent White-Label Pack",
+  "packTier3PriceGbp": 349,
+  "packTier3LaunchPriceGbp": 249,
+  "packTier3CheckoutUrl": "https://payhip.com/QuarterKitUK",
+  "affiliates": [
+    {
+      "id": "simply-business-landlord",
+      "vertical": "insurance",
+      "name": "Simply Business Landlord Insurance",
+      "badge": "Best for UK landlords & HMOs",
+      "priceNote": "Instant quote — buildings, contents & legal cover",
+      "bestFor": "Individual landlords, accidental landlords & HMO portfolios needing compliant cover before PRS Database registration.",
+      "highlights": [
+        "Compare major UK landlord insurers in 2 minutes",
+        "Loss of rent, liability & accidental damage options",
+        "Dedicated HMO & multi-property portfolio policies"
+      ],
+      "url": "https://www.simplybusiness.co.uk/insurance/landlord/",
+      "affiliateNote": "Swap with Awin UK tracking URL (typical CPA £40–£90)"
+    },
+    {
+      "id": "1st-formations-spv",
+      "vertical": "spv",
+      "name": "1st Formations (SPV Ltd)",
+      "badge": "Fastest SPV company setup",
+      "priceNote": "From £52.99 incl. Companies House fee",
+      "bestFor": "Higher-rate landlords forming a UK Limited Company SPV (SIC 68209) to escape 44%/49% personal property tax.",
+      "highlights": [
+        "Same-day online UK Ltd SPV incorporation",
+        "Optional London privacy registered office address",
+        "Share certificates & statutory register included"
+      ],
+      "url": "https://www.1stformations.co.uk/",
+      "affiliateNote": "Swap with Awin UK tracking URL (typical CPA £50–£120)"
+    },
+    {
+      "id": "hammock",
+      "vertical": "accounting",
+      "name": "Hammock",
+      "badge": "Built for UK landlords",
+      "priceNote": "From ~£6/mo (property-count tiers)",
+      "bestFor": "Landlords wanting automatic bank feeds, rent tracking, Section 24 mortgage interest tracking & HMRC MTD ITSA filing.",
+      "highlights": [
+        "Purpose-built UK landlord bookkeeping & MTD filing",
+        "Real-time property P&L, arrears & yield alerts",
+        "Tracks EPC, gas safety & licence renewals"
+      ],
+      "url": "https://www.usehammock.com/",
+      "affiliateNote": "Swap with Hammock partner/affiliate link (typical CPA £30–£75)"
+    },
+    {
+      "id": "freeagent-landlord",
+      "vertical": "accounting",
+      "name": "FreeAgent",
+      "badge": "Best for Ltd SPV landlords",
+      "priceNote": "£0/mo with Mettle/NatWest/RBS or ~£19–£33/mo",
+      "bestFor": "SPV Limited Company landlords wanting Corporation Tax, dividend vouchers & MTD ITSA in one dashboard.",
+      "highlights": [
+        "HMRC-recognised for MTD ITSA & Corporation Tax",
+        "Clean director loan & dividend tracking",
+        "Free with qualifying NatWest/Mettle business accounts"
+      ],
+      "url": "https://www.freeagent.com/",
+      "affiliateNote": "Swap with FreeAgent referral/partner URL (typical £50–£100)"
+    },
+    {
+      "id": "mettle-landlord",
+      "vertical": "banking",
+      "name": "Mettle by NatWest",
+      "badge": "£0/mo + FreeAgent free",
+      "priceNote": "£0 monthly account fee (eligibility applies)",
+      "bestFor": "Separating rental income and SPV deposits cleanly ahead of HMRC quarterly MTD reporting.",
+      "highlights": [
+        "FSCS-protected UK business account",
+        "Tax pots to ringfence 2027 property tax bills",
+        "Includes FreeAgent accounting free"
+      ],
+      "url": "https://www.mettle.co.uk/",
+      "affiliateNote": "Swap with Mettle Awin tracking URL (typical CPA £40–£60)"
+    },
+    {
+      "id": "pensionbee-landlord",
+      "vertical": "pension",
+      "name": "PensionBee",
+      "badge": "Shelter 44%/49% rent tax",
+      "priceNote": "No transfer fee (capital at risk)",
+      "bestFor": "Higher-rate landlords offsetting taxable income via personal or SPV director pension contributions.",
+      "highlights": [
+        "Simple online SIPP consolidation & tax relief",
+        "Supports employer contributions from Ltd SPVs",
+        "Helps keep adjusted net income below £50k/£100k"
+      ],
+      "url": "https://www.pensionbee.com/",
+      "affiliateNote": "Swap with PensionBee Impact/Awin URL (typical CPA £75–£150)"
+    }
+  ]
+}

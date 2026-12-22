@@ -1,0 +1,20 @@
+{
+  "name": "landlordready-uk",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "LandlordReady UK — England National Landlord Database 2027 Deadline Checker & 24%/44%/49% Property Tax Calculator",
+  "scripts": {
+    "build": "npm run build:site && npm run build:products",
+    "build:site": "node scripts/build-site.mjs",
+    "build:products": "python scripts/build-products.py",
+    "test": "node --test tests/landlordTaxEngine.test.mjs",
+    "verify": "node tests/verify-site.mjs",
+    "verify:products": "python tests/verify-products.py",
+    "indexnow": "node scripts/submit-indexnow.mjs",
+    "ci": "npm test && npm run build:site && npm run verify"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
