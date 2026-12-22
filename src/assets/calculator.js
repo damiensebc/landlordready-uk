@@ -138,6 +138,63 @@ function initCopyButtons() {
   });
 }
 
+function initLeadForms() {
+  document.querySelectorAll("[data-lead-form]").forEach((form) => {
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = (form.querySelector('[name="email"]')?.value || "").trim();
+      const segment = form.querySelector('[name="segment"]')?.value || "";
+      const goal = form.querySelector('[name="goal"]')?.value || "Free PRS Database Checklist";
+      const out = form.querySelector("[data-lead-out]");
+      const btn = form.querySelector('button[type="submit"]');
+      if (!email || !email.includes("@")) {
+        if (out) { out.style.display = "block"; out.innerHTML = `<p style="margin:0;color:#b91c1c;">Please enter a valid email address.</p>`; }
+        return;
+      }
+      const action = (form.dataset.action || "").trim();
+      const payload = { email, segment, goal, source: window.location.href, submittedAt: new Date().toISOString() };
+      if (action) {
+        if (btn) btn.disabled = true;
+        try {
+          const resp = await fetch(action, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify(payload),
+          });
+          if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+          if (out) {
+            out.style.display = "block";
+            out.innerHTML = `<div class="mtd-pill">Request Received</div><p style="margin:6px 0 0;">Thanks! We received your request for <strong>${esc(goal)}</strong> (${esc(segment)}).</p>`;
+          }
+          form.reset();
+        } catch {
+          if (out) {
+            out.style.display = "block";
+            out.innerHTML = `<p style="margin:0;color:#b91c1c;">Could not submit right now. Please try again shortly.</p>`;
+          }
+        } finally {
+          if (btn) btn.disabled = false;
+        }
+        return;
+      }
+      const text = `LandlordReady UK — 2027 PRS & Property Tax Checklist\nGoal: ${goal}\nPortfolio: ${segment}\n1. Budget £65/property/year for England PRS Database registration.\n2. Confirm Gas Safety, EICR & EPC certificates are in date.\n3. Compare personal 24%/44%/49% tax vs Ltd SPV (SIC 68209).\n4. Check MTD quarterly cohort dates (April 2026 / 2027 / 2028).`;
+      if (out) {
+        out.style.display = "block";
+        out.innerHTML = `<div class="mtd-pill">Instant Checklist Ready</div><ul style="margin:6px 0 10px;padding-left:18px;font-size:0.9rem;"><li>Budget £65/property/yr for England PRS Database registration.</li><li>Verify Gas Safety, EICR &amp; EPC certificates before your council window closes.</li><li>Compare 2027/28 24%/44%/49% personal tax vs Ltd SPV (SIC 68209).</li></ul><button type="button" class="btn btn-secondary btn-sm" data-copy-lead>Copy Checklist</button>`;
+        const copyBtn = out.querySelector("[data-copy-lead]");
+        if (copyBtn) {
+          copyBtn.addEventListener("click", async () => {
+            try { await navigator.clipboard.writeText(text); } catch {}
+            copyBtn.textContent = "Copied!";
+            setTimeout(() => { copyBtn.textContent = "Copy Checklist"; }, 1600);
+          });
+        }
+      }
+    });
+  });
+}
+
 document.querySelectorAll("[data-landlord-calc]").forEach(initLandlordCalc);
 initCouncilFilter();
 initCopyButtons();
+initLeadForms();

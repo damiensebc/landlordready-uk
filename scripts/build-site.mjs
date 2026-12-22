@@ -213,6 +213,7 @@ function renderFooter() {
           <li><a href="${url("/spv-calculator/")}">Personal vs Ltd SPV Calculator</a></li>
           <li><a href="${url("/letting-agents/")}">Letting Agent White-Label Pack</a></li>
           <li><a href="${url("/toolkit/")}">Toolkits &amp; Bundles</a></li>
+          <li><a href="${url("/partners/")}">Partners &amp; Sponsorships</a></li>
           <li><a href="${url("/embed/")}">Free Embeddable Widget</a></li>
         </ul>
       </div>
@@ -234,6 +235,9 @@ function renderFooter() {
 function renderLayout({ title, description, canonicalPath, ldBlocks = [], body, isHome = false }) {
   const norm = canonicalPath === "/" ? "/" : `/${canonicalPath.replace(/^\/+|\/+$/g, "")}/`;
   const canonicalUrl = `${siteUrl}${norm}`;
+  const cfAnalytics = config.cloudflareAnalyticsToken
+    ? `\n  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"${esc(config.cloudflareAnalyticsToken)}"}'></script>`
+    : "";
   return `<!DOCTYPE html>
 <html lang="en-GB">
 <head>
@@ -248,7 +252,7 @@ function renderLayout({ title, description, canonicalPath, ldBlocks = [], body, 
   <meta property="og:url" content="${esc(canonicalUrl)}">
   <meta property="og:locale" content="en_GB">${config.gscVerification ? `\n  <meta name="google-site-verification" content="${esc(config.gscVerification)}">` : ""}
   <link rel="stylesheet" href="${asset("assets/styles.css")}">
-  ${ldBlocks.map(jsonLd).join("\n  ")}
+  ${ldBlocks.map(jsonLd).join("\n  ")}${cfAnalytics}
 </head>
 <body>
 ${renderHeader()}
@@ -346,6 +350,22 @@ registerPage(
       </a>`
         )
         .join("\n      ")}
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <div class="card" style="border-left:4px solid var(--emerald);">
+      <div class="mtd-pill" style="margin-bottom:8px;">Free Matching &amp; Checklist</div>
+      <h2 style="margin:0 0 6px;">Landlord Specialist Quote &amp; Free PRS Database Checklist</h2>
+      <p style="margin:0 0 14px;color:var(--ink-muted);font-size:0.93rem;">Get an instant 2027 compliance checklist or request matched UK landlord insurance &amp; SPV accountant quotes.</p>
+      <form data-lead-form data-action="${esc(config.leadFormAction || "")}" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;align-items:end;">
+        <div class="field" style="margin:0;"><label for="lrEmail">Email address</label><input id="lrEmail" name="email" type="email" required placeholder="you@landlord.co.uk" style="width:100%;padding:10px 12px;border:1px solid var(--border-strong);border-radius:var(--radius-sm);"></div>
+        <div class="field" style="margin:0;"><label for="lrSeg">Portfolio size</label><select id="lrSeg" name="segment" style="width:100%;padding:10px 12px;border:1px solid var(--border-strong);border-radius:var(--radius-sm);"><option>1–2 properties (personal)</option><option>3–5 properties</option><option>6+ properties / HMO</option><option>Ltd SPV Landlord</option></select></div>
+        <div class="field" style="margin:0;"><label for="lrGoal">What do you need?</label><select id="lrGoal" name="goal" style="width:100%;padding:10px 12px;border:1px solid var(--border-strong);border-radius:var(--radius-sm);"><option>Free PRS Database Checklist</option><option>Matched SPV Accountant Quote</option><option>Landlord Insurance Quote</option></select></div>
+        <div><button type="submit" class="btn btn-primary" style="width:100%;">Get Instant Checklist &rarr;</button></div>
+      </form>
+      <div data-lead-out class="mtd-banner tone-safe" style="display:none;margin:14px 0 0;"></div>
     </div>
   </div>
 </section>
@@ -549,6 +569,24 @@ writeOut(
   `<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UK Landlord 2027 Mini Checker</title><meta name="description" content="Embeddable UK landlord 2027 property tax checker widget."><link rel="stylesheet" href="${asset("assets/styles.css")}"><script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "WebApplication", name: "Landlord 2027 Mini Widget" })}</script></head><body style="background:#fff;padding:12px;"><div class="card" data-landlord-calc style="box-shadow:none;padding:14px;"><h2 style="margin:0 0 8px;font-size:1.05rem;">2027 Property Tax Hike Checker</h2><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><div class="field" style="margin:0;"><label for="wRent">Annual Rent</label><div class="input-wrap"><span class="input-prefix">£</span><input id="wRent" type="number" data-field="grossRent" value="30000"></div></div><div class="field" style="margin:0;"><label for="wOther">Other Income</label><div class="input-wrap"><span class="input-prefix">£</span><input id="wOther" type="number" data-field="otherIncome" value="45000"></div></div></div><div data-out="mtdBanner" class="mtd-banner tone-warning" style="margin:10px 0;"></div><div style="font-size:0.84rem;display:flex;justify-content:space-between;"><span>Extra Tax: <strong data-out="extraTax2027">£0</strong></span><a href="${esc(siteUrl)}/" target="_blank" rel="noopener">Full Checker &rarr;</a></div></div><script type="module" src="${asset("assets/calculator.js")}"></script></body></html>`
 );
 sitemapEntries.push({ loc: `${siteUrl}/embed/widget/`, lastmod: config.lastUpdated, changefreq: "monthly", priority: "0.4" });
+
+registerPage(
+  "/partners/",
+  renderLayout({
+    title: `Partners, Direct Sponsorships & 40% Affiliates | ${config.brand}`,
+    description:
+      "Partner with LandlordReady UK: sponsor England PRS Database & 2027 property tax pages, license our letting agent white-label pack, or earn 40% Payhip affiliate commissions.",
+    canonicalPath: "/partners/",
+    ldBlocks: [{ "@context": "https://schema.org", "@type": "WebPage", name: "LandlordReady UK Partners & Sponsorships", url: `${siteUrl}/partners/` }],
+    body: `<section class="hero hero-compact"><div class="container"><div class="eyebrow">Direct B2B Sponsorships &bull; White-Label &bull; 40% Affiliate</div><h1>Partner With ${esc(config.brand)}</h1><p class="lead">Reach UK residential, HMO, and SPV landlords actively preparing for the England PRS Database and 2027/28 24%/44%/49% property tax changes.</p></div></section>
+<section class="section"><div class="container"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;">
+<div class="card"><h3>Direct B2B Sponsorships</h3><p>Place your landlord insurance, SPV accountancy, or mortgage broker offer directly across all ${councils.length} council &amp; region compliance pages.</p><p style="font-weight:700;color:var(--navy);">From £499/mo &bull; Direct invoice</p>${config.contactEmail ? `<a class="btn btn-primary btn-sm" href="mailto:${esc(config.contactEmail)}?subject=LandlordReady%20UK%20Sponsorship">Enquire Now &rarr;</a>` : `<a class="btn btn-secondary btn-sm" href="${url("/toolkit/")}">View Live Packs &rarr;</a>`}</div>
+<div class="card"><h3>Letting Agent White-Label</h3><p>Send unbranded PRS Database checklists and 2027 tax planners to unlimited landlord clients under your agency logo.</p><p style="font-weight:700;color:var(--navy);">£${config.packTier3LaunchPriceGbp} one-off &bull; Unlimited clients</p><a class="btn btn-secondary btn-sm" href="${url("/letting-agents/")}">View Agency Pack &rarr;</a></div>
+<div class="card"><h3>40% Payhip Affiliate Program</h3><p>Share LandlordReady UK packs (£${config.packTier1LaunchPriceGbp}–£${config.packTier3LaunchPriceGbp}) with your property YouTube, newsletter, or landlord group and earn 40% per sale.</p><p style="font-weight:700;color:var(--navy);">£0 to join &bull; Monthly payouts</p><a class="btn btn-primary btn-sm" href="${esc(config.payhipAffiliateUrl || config.payhipStoreUrl)}" target="_blank" rel="noopener">Open Payhip Store &rarr;</a></div>
+</div></div></section>`,
+  }),
+  { priority: "0.6", changefreq: "monthly" }
+);
 
 // sitemap, robots, IndexNow key
 writeOut(
