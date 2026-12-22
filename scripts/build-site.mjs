@@ -246,7 +246,7 @@ function renderLayout({ title, description, canonicalPath, ldBlocks = [], body, 
   <meta property="og:title" content="${esc(title)}">
   <meta property="og:description" content="${esc(description)}">
   <meta property="og:url" content="${esc(canonicalUrl)}">
-  <meta property="og:locale" content="en_GB">
+  <meta property="og:locale" content="en_GB">${config.gscVerification ? `\n  <meta name="google-site-verification" content="${esc(config.gscVerification)}">` : ""}
   <link rel="stylesheet" href="${asset("assets/styles.css")}">
   ${ldBlocks.map(jsonLd).join("\n  ")}
 </head>
