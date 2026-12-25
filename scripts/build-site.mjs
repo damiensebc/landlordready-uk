@@ -41,6 +41,7 @@ const copyFile = (srcRel, dstRel) => {
 };
 copyFile("src/assets/styles.css", "assets/styles.css");
 copyFile("src/assets/calculator.js", "assets/calculator.js");
+copyFile("src/assets/audit.js", "assets/audit.js");
 copyFile("src/lib/landlordTaxEngine.mjs", "assets/landlordTaxEngine.mjs");
 
 // Generate free downloadable .ics calendar
@@ -184,6 +185,7 @@ function renderHeader() {
     </a>
     <nav class="nav-links" aria-label="Main navigation">
       <a href="${url("/#councils")}">Councils (${councils.length})</a>
+      <a href="${url("/audit/")}">Free PDF Audit</a>
       <a href="${url("/property-tax-2027/")}">24%/44%/49% Tax</a>
       <a href="${url("/prs-database/")}">PRS Database</a>
       <a href="${url("/spv-calculator/")}">SPV vs Personal</a>
@@ -323,7 +325,8 @@ registerPage(
     <h1>UK Landlord 2027 Tax &amp; Registration Deadline Checker</h1>
     <p class="lead">Avoid £7,000–£40,000 England PRS Database fines and calculate your exact April 2027 property tax increase (24% / 44% / 49%) vs a Limited Company SPV — 100% free in your browser.</p>
     <div class="btn-row">
-      <a class="btn btn-primary" href="#calculator">Run 2027 Tax Check</a>
+      <a class="btn btn-primary" href="${url("/audit/")}">Start Free PDF Audit</a>
+      <a class="btn btn-secondary" href="#calculator">Run 2027 Tax Check</a>
       <a class="btn btn-secondary" href="${url("/toolkit/")}">Get 2027 Compliance Pack (£${config.packTier1LaunchPriceGbp})</a>
       <a class="btn btn-secondary" href="${asset("downloads/uk-landlord-2027-deadlines.ics")}" download>Free .ics Calendar</a>
     </div>
@@ -529,6 +532,96 @@ registerPage(
 <section class="section"><div class="container"><div class="two-col"><div class="card"><h3 style="margin-top:0;">Unbranded Workbooks</h3><ul><li>Client PRS Database &amp; Cert Renewal Tracker (.xlsx)</li><li>Client Landlord SA105 &amp; 2027 Tax Planner (.xlsx)</li><li>Client Personal vs SPV Comparison Model (.xlsx)</li></ul></div><div class="card"><h3 style="margin-top:0;">Done-for-You Comms</h3><ul><li>5 ready-to-send landlord warning emails (Markdown/TXT)</li><li>Rebrandable HTML/PDF Compliance Checklist</li><li>Unlimited-client agency licence (.txt)</li></ul></div></div></div></section>`,
   }),
   { priority: "0.9", changefreq: "monthly" }
+);
+
+registerPage(
+  "/audit/",
+  renderLayout({
+    title: `Free UK Landlord 2027 Compliance Audit & PDF Report | ${config.brand}`,
+    description:
+      "Run a 2-minute 10-point UK landlord diagnostic covering England PRS Database fines (£7k–£40k), Gas Safe, EICR, HMO licensing, MTD 2027 & 24%/44%/49% property tax. Print as PDF.",
+    canonicalPath: "/audit/",
+    ldBlocks: [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        name: "LandlordReady UK 2027 Diagnostic PDF Audit",
+        url: `${siteUrl}/audit/`,
+        applicationCategory: "FinanceApplication",
+        offers: { "@type": "Offer", price: "0", priceCurrency: "GBP" },
+      },
+    ],
+    body: `<style>
+@media print {
+  header.site-header, footer.site-footer, .no-print { display: none !important; }
+  body { background: #fff !important; }
+  .section { padding: 0 !important; }
+  .audit-report-sheet { border: none !important; box-shadow: none !important; padding: 0 !important; }
+}
+.audit-q { border-bottom: 1px solid var(--border); padding: 14px 0; }
+.audit-q:last-child { border-bottom: none; }
+.audit-opts { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 8px; font-size: 0.9rem; }
+.audit-opts label { display: flex; align-items: center; gap: 5px; cursor: pointer; }
+</style>
+<section class="hero hero-compact no-print"><div class="container">
+  <div class="eyebrow">Instant Diagnostic &bull; Print-Ready A4 PDF &bull; Zero Data Stored</div>
+  <h1>UK Landlord 2027 Compliance &amp; Tax Audit</h1>
+  <p class="lead">Check your portfolio across 10 statutory risks — PRS Database, Gas Safe, EICR, deposits, MTD April 2027, and 24%/44%/49% tax — and download a printable Executive PDF Action Plan.</p>
+</div></section>
+<section class="section"><div class="container" data-landlord-audit>
+  <form class="card no-print" data-audit-form style="margin-bottom:24px;">
+    <h2 style="margin-top:0;">1. Portfolio Profile</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:14px;">
+      <div class="field"><label for="laOwner">Landlord / Portfolio Name</label><input id="laOwner" name="owner" type="text" placeholder="Smith Properties" style="width:100%;padding:10px;border:1px solid var(--border-strong);border-radius:var(--radius-sm);"></div>
+      <div class="field"><label for="laCount">Number of England Properties</label><input id="laCount" name="propCount" type="number" min="1" max="200" value="2" style="width:100%;padding:10px;border:1px solid var(--border-strong);border-radius:var(--radius-sm);"></div>
+      <div class="field"><label for="laRent">Annual Gross Rent (£)</label><input id="laRent" name="grossRent" type="number" step="1000" value="36000" style="width:100%;padding:10px;border:1px solid var(--border-strong);border-radius:var(--radius-sm);"></div>
+    </div>
+
+    <h2 style="margin:10px 0 6px;">2. 10-Point Compliance &amp; Tax Check</h2>
+    ${[
+      ["q1_prs_db", "1. England PRS Landlord Database Registration", "Property details, safety cert dates, and contact records organised for the mandatory 2027 PRS Database (£65/unit)?"],
+      ["q2_gas_cp12", "2. Gas Safety Certificate (CP12)", "Valid annual Gas Safe CP12 issued within last 12 months and copies served to tenants?"],
+      ["q3_eicr", "3. Electrical Installation Condition Report (EICR)", "Satisfactory EICR (<5 yrs old) with any C1/C2/FI remedial works signed off within 28 days?"],
+      ["q4_epc", "4. EPC Rating & Minimum Efficiency Plan", "In-date EPC (10 yrs), Band E minimum, with plan budgeted for future Band C rules?"],
+      ["q5_alarms", "5. Smoke & Carbon Monoxide Alarms", "Compliant smoke alarms on every storey, CO alarms in fixed-combustion rooms & start-of-tenancy test logs?"],
+      ["q6_deposit", "6. Deposit Protection & Prescribed Information", "Every deposit protected (DPS/TDS/MyDeposits) and Prescribed Info served within 30 days?"],
+      ["q7_rtr", "7. Right to Rent & Onboarding Docs", "Dated Right to Rent checks, signed tenancy agreements & How to Rent guide stored per tenancy?"],
+      ["q8_hmo", "8. HMO / Selective Licensing Check", "Confirmed whether any unit requires local council HMO, Additional, or Selective Licensing?"],
+      ["q9_mtd", "9. HMRC MTD April 2027 Digital Records", "If gross rent (+ sole trader) >£30k (£50k now), SA105 records already tracked digitally for quarterly updates?"],
+      ["q10_spv", "10. April 2027 Property Tax (24%/44%/49%) & SPV Review", "Modelled the +4% property tax hike (24%/44%/49% vs 20%/40%/45%) from 6 Apr 2027 and compared personal ownership vs UK SPV Ltd?"],
+    ].map(([id, title, desc], idx) => `<div class="audit-q">
+      <strong>${esc(title)}</strong>
+      <p style="margin:3px 0 0;font-size:0.86rem;color:var(--ink-muted);">${esc(desc)}</p>
+      <div class="audit-opts">
+        <label><input type="radio" name="${id}" value="yes"${idx === 1 || idx === 5 ? " checked" : ""}> Yes</label>
+        <label><input type="radio" name="${id}" value="partial"${idx === 2 || idx === 3 || idx === 8 ? " checked" : ""}> Partial</label>
+        <label><input type="radio" name="${id}" value="no"${[0, 4, 6, 7, 9].includes(idx) ? " checked" : ""}> No / Unsure</label>
+        <label><input type="radio" name="${id}" value="na"> N/A</label>
+      </div>
+    </div>`).join("\n    ")}
+
+    <div class="btn-row" style="margin-top:18px;">
+      <button type="button" class="btn btn-primary" data-audit-print>Download / Print Personalized Audit PDF &rarr;</button>
+      <a class="btn btn-secondary" href="${esc(config.packTier1CheckoutUrl)}" target="_blank" rel="noopener">Get 2027 Compliance Pack (£${config.packTier1LaunchPriceGbp})</a>
+    </div>
+  </form>
+
+  <div data-audit-results></div>
+
+  <div class="card no-print" style="margin-top:24px;background:linear-gradient(135deg,#0f172a,#1e293b);color:#fff;">
+    <div class="eyebrow" style="margin-bottom:8px;">Fix Every Gap Before Regional Enforcement Hits</div>
+    <h2 style="color:#fff;margin-top:0;">Ready-to-Use PRS Trackers, SA105 Tax Planners &amp; SPV Models</h2>
+    <p style="color:#cbd5e1;max-width:68ch;">Replace scattered spreadsheets and avoid £7k–£40k council fines with our audited Excel workbooks, renewal trackers, and 2027 .ics deadline calendar.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="${esc(config.packTier1CheckoutUrl)}" target="_blank" rel="noopener">Tier 1 Pack &mdash; £${config.packTier1LaunchPriceGbp}</a>
+      <a class="btn btn-secondary" href="${esc(config.packTier2CheckoutUrl)}" target="_blank" rel="noopener">Portfolio &amp; SPV Suite &mdash; £${config.packTier2LaunchPriceGbp}</a>
+      <a class="btn btn-secondary" href="${esc(config.packTier3CheckoutUrl)}" target="_blank" rel="noopener">Letting Agent White-Label &mdash; £${config.packTier3LaunchPriceGbp}</a>
+    </div>
+  </div>
+</div></section>
+<script type="module" src="${asset("assets/audit.js")}"></script>`,
+  }),
+  { priority: "0.95", changefreq: "weekly" }
 );
 
 registerPage(
