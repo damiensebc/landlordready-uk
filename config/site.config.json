@@ -23,6 +23,35 @@
   "packTier3PriceGbp": 349,
   "packTier3LaunchPriceGbp": 249,
   "packTier3CheckoutUrl": "https://payhip.com/b/sgPeT",
+  "amazonAssociateTag": "quarterkituk-21",
+  "amazonBooks": [
+    {
+      "asin": "B0HXXG542C",
+      "title": "UK HMO Fire Safety & Emergency Lighting Compliance Logbook",
+      "badge": "Paperback Logbook • 8.5\" × 11\"",
+      "bestFor": "Weekly fire alarm tests, monthly emergency lighting, fire door checks, escape routes, and extinguisher servicing (BS 5839 / BS 5266 format).",
+      "highlights": [
+        "112 black-and-white write-in pages for HMO portfolios",
+        "Covers weekly alarms, monthly lighting & fire doors",
+        "Written in British English for UK council inspections"
+      ],
+      "url": "https://www.amazon.co.uk/dp/B0HXXG542C",
+      "ctaLabel": "Order paperback on Amazon UK"
+    },
+    {
+      "asin": "B0HXXJ3XTW",
+      "title": "UK Landlord Property Maintenance, Gas Safety & EICR Register",
+      "badge": "Paperback Logbook • 8.5\" × 11\"",
+      "bestFor": "CP12 Gas Safety, EICR, EPC, England PRS Database tracking, repairs log, tenant register, and SA105 expense ledger.",
+      "highlights": [
+        "112 write-in pages built for UK residential landlords",
+        "Tracks CP12, EICR, EPC & PRS Database renewals",
+        "Includes repairs log, tenant register & SA105 ledger"
+      ],
+      "url": "https://www.amazon.co.uk/dp/B0HXXJ3XTW",
+      "ctaLabel": "Order paperback on Amazon UK"
+    }
+  ],
   "affiliates": [
     {
       "id": "simply-business-landlord",

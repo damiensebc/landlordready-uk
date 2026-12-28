@@ -156,6 +156,35 @@ const registerPage = (routePath, html, { priority = "0.7", changefreq = "monthly
 
 const jsonLd = (obj) => `<script type="application/ld+json">${JSON.stringify(obj)}</script>`;
 
+function amazonBookUrl(book) {
+  const tag = (config.amazonAssociateTag || "").trim();
+  if (!tag) return book.url;
+  const sep = book.url.includes("?") ? "&" : "?";
+  return `${book.url}${sep}tag=${encodeURIComponent(tag)}`;
+}
+
+function renderAmazonBooks() {
+  const books = Array.isArray(config.amazonBooks) ? config.amazonBooks : [];
+  if (books.length === 0) return "";
+  return `<div style="margin-top:32px;">
+  <h2 style="margin:0 0 8px;">Print Compliance Logbooks (Amazon UK)</h2>
+  <p style="font-size:0.9rem;color:var(--ink-soft);margin:0 0 16px;">Prefer a physical write-in register for property inspections and council audits? As an Amazon Associate I earn from qualifying purchases.</p>
+  <div class="aff-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px;">
+${books
+  .map(
+    (b) => `<div class="card" style="display:flex;flex-direction:column;">
+  <div class="mtd-pill" style="align-self:flex-start;margin-bottom:8px;">${esc(b.badge)}</div>
+  <h3 style="margin:0 0 6px;">${esc(b.title)}</h3>
+  <p style="font-size:0.93rem;margin:0 0 12px;">${esc(b.bestFor)}</p>
+  <ul style="font-size:0.88rem;padding-left:18px;margin:0 0 16px;">${(b.highlights || []).map((h) => `<li>${esc(h)}</li>`).join("")}</ul>
+  <a class="btn btn-secondary btn-sm" style="margin-top:auto;" href="${esc(amazonBookUrl(b))}" target="_blank" rel="noopener noreferrer sponsored">${esc(b.ctaLabel || "Order paperback on Amazon UK")} &rarr;</a>
+</div>`
+  )
+  .join("\n")}
+  </div>
+</div>`;
+}
+
 function renderAffiliates(filterVerticals = null) {
   const list = filterVerticals
     ? config.affiliates.filter((a) => filterVerticals.includes(a.vertical))
@@ -376,6 +405,7 @@ registerPage(
   <div class="container">
     <h2>Essential UK Landlord Partners (Insurance, SPV &amp; MTD Software)</h2>
     ${renderAffiliates(["insurance", "spv", "accounting"])}
+    ${renderAmazonBooks()}
   </div>
 </section>`,
   }),
@@ -637,7 +667,7 @@ registerPage(
 <div class="card"><div class="mtd-pill">Tier 1 &bull; Individual Landlords</div><h2>£${config.packTier1LaunchPriceGbp} <span style="font-size:0.9rem;color:var(--ink-soft);text-decoration:line-through;">£${config.packTier1PriceGbp}</span></h2><h3>${esc(config.packTier1Name)}</h3><ul><li>PRS Database &amp; Certificate Tracker (.xlsx)</li><li>2026/27 vs 2027/28 Property Tax Planner (.xlsx)</li><li>2027 Compliance Checklist Guide (HTML/PDF)</li><li>UK Landlord 2027 Deadlines (.ics)</li></ul><a class="btn btn-primary" href="${esc(config.packTier1CheckoutUrl)}" target="_blank" rel="noopener">Get Tier 1 Pack &rarr;</a></div>
 <div class="card" style="border:2px solid var(--emerald);"><div class="mtd-pill">Tier 2 &bull; Most Popular</div><h2>£${config.packTier2LaunchPriceGbp} <span style="font-size:0.9rem;color:var(--ink-soft);text-decoration:line-through;">£${config.packTier2PriceGbp}</span></h2><h3>${esc(config.packTier2Name)}</h3><ul><li>Everything in Tier 1</li><li>Multi-Property Portfolio &amp; Yield Tracker (.xlsx)</li><li>Personal vs Ltd SPV 5-Year Modeller (.xlsx)</li><li>MTD ITSA Quarterly Cashflow Log (.xlsx)</li></ul><a class="btn btn-primary" href="${esc(config.packTier2CheckoutUrl)}" target="_blank" rel="noopener">Get Tier 2 Suite &rarr;</a></div>
 <div class="card"><div class="mtd-pill">Tier 3 &bull; Letting Agents &amp; Advisors</div><h2>£${config.packTier3LaunchPriceGbp} <span style="font-size:0.9rem;color:var(--ink-soft);text-decoration:line-through;">£${config.packTier3PriceGbp}</span></h2><h3>${esc(config.packTier3Name)}</h3><ul><li>Unlimited-client white-label licence</li><li>3 unbranded agency Excel templates</li><li>5 landlord outreach email templates</li><li>Rebrandable PDF compliance checklist</li></ul><a class="btn btn-secondary" href="${esc(config.packTier3CheckoutUrl)}" target="_blank" rel="noopener">Get Agency Licence &rarr;</a></div>
-</div></div></section>`,
+</div>${renderAmazonBooks()}</div></section>`,
   }),
   { priority: "0.95", changefreq: "weekly" }
 );
