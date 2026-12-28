@@ -167,8 +167,8 @@ function renderAmazonBooks() {
   const books = Array.isArray(config.amazonBooks) ? config.amazonBooks : [];
   if (books.length === 0) return "";
   return `<div style="margin-top:32px;">
-  <h2 style="margin:0 0 8px;">Print Compliance Logbooks (Amazon UK)</h2>
-  <p style="font-size:0.9rem;color:var(--ink-soft);margin:0 0 16px;">Prefer a physical write-in register for property inspections and council audits? As an Amazon Associate I earn from qualifying purchases.</p>
+  <h2 style="margin:0 0 8px;">Print Logbooks &amp; Landlord Safety Essentials (Amazon UK)</h2>
+  <p style="font-size:0.9rem;color:var(--ink-soft);margin:0 0 16px;">Physical compliance registers, interlinked alarms, key safes, and fire safety gear for UK landlords and HMOs. As an Amazon Associate I earn from qualifying purchases.</p>
   <div class="aff-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px;">
 ${books
   .map(

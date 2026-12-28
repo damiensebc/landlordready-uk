@@ -50,6 +50,45 @@
       ],
       "url": "https://www.amazon.co.uk/dp/B0HXXJ3XTW",
       "ctaLabel": "Order paperback on Amazon UK"
+    },
+    {
+      "asin": "search-interlinked-alarms",
+      "title": "Interlinked Smoke, Heat & CO Alarms (UK)",
+      "badge": "Safety Compliance Gear",
+      "bestFor": "Mains or 10-year sealed lithium interlinked alarm kits designed to meet UK private rented and HMO fire safety standards.",
+      "highlights": [
+        "Wireless or hardwired interlinked alarm packs",
+        "Sealed lithium battery options reduce maintenance",
+        "Essential for CP12, EICR & council HMO checks"
+      ],
+      "url": "https://www.amazon.co.uk/s?k=interlinked+smoke+heat+carbon+monoxide+alarm+uk",
+      "ctaLabel": "Browse alarms on Amazon UK"
+    },
+    {
+      "asin": "search-key-safes",
+      "title": "Police-Approved Outdoor Key Safes",
+      "badge": "Access & Check-In Gear",
+      "bestFor": "Weatherproof, Secured-by-Design wall-mounted key safes for gas engineers, electricians, cleaners, and holiday-let guests.",
+      "highlights": [
+        "Heavy-duty mechanical or resettable code locks",
+        "Weather-resistant covers for UK exteriors",
+        "Ideal for HMO maintenance & short-let changeovers"
+      ],
+      "url": "https://www.amazon.co.uk/s?k=police+approved+outdoor+key+safe+uk",
+      "ctaLabel": "Browse key safes on Amazon UK"
+    },
+    {
+      "asin": "search-hmo-fire-kit",
+      "title": "HMO Fire Blankets, Extinguishers & Signs",
+      "badge": "HMO Inspection Gear",
+      "bestFor": "Quick kitchen and communal-area fire safety packs including fire blankets, compact extinguishers, and photoluminescent signage.",
+      "highlights": [
+        "Kitemark-certified kitchen fire blankets",
+        "Multi-purpose extinguisher & bracket options",
+        "Clear exit & fire-door keep-shut signage"
+      ],
+      "url": "https://www.amazon.co.uk/s?k=hmo+fire+blanket+extinguisher+sign+kit+uk",
+      "ctaLabel": "Browse fire kits on Amazon UK"
     }
   ],
   "affiliates": [
