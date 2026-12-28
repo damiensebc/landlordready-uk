@@ -94,6 +94,21 @@
   ],
   "affiliates": [
     {
+      "id": "plan-b-rentals",
+      "vertical": "property",
+      "name": "Plan B Rentals (Short-Let Hosts)",
+      "badge": "Airbnb alternative (US)",
+      "priceNote": "Hosts browse traveler budgets free · $99/mo plan",
+      "bestFor": "Holiday-home and US vacation-rental hosts filling calendar gaps by bidding directly on verified traveler budgets (use code AWIN10 for 10% off first payment).",
+      "highlights": [
+        "Direct host-to-traveler offers with lower platform friction",
+        "Free to browse traveler requests before subscribing",
+        "10% off first host payment with code AWIN10"
+      ],
+      "url": "https://www.awin1.com/cread.php?awinmid=131403&awinaffid=3201553",
+      "affiliateNote": "LIVE Awin tracking link (ID 131403 — $200/host, up to $3,750 agency lifetime)"
+    },
+    {
       "id": "caroola-accountancy-landlord",
       "vertical": "accounting",
       "name": "Caroola Accountancy",
