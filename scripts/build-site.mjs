@@ -255,6 +255,13 @@ function renderFooter() {
         </ul>
       </div>
     </div>
+    <div style="border-top:1px solid rgba(255,255,255,0.12);margin-top:20px;padding-top:14px;font-size:0.84rem;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;">
+      <strong style="color:#e2e8f0;">Related free tools:</strong>
+      <a href="https://quarterkituk.co.uk/" target="_blank" rel="noopener">QuarterKit UK</a>
+      <a href="https://invoicemint-90u.pages.dev/" target="_blank" rel="noopener">InvoiceMint</a>
+      <a href="https://payshift-uk.pages.dev/" target="_blank" rel="noopener">PayShift UK</a>
+      <a href="https://damiensebc.github.io/stackaudit-hq/" target="_blank" rel="noopener">StackAudit HQ</a>
+    </div>
     <div class="footer-legal">
       <p style="margin:0 0 6px;"><strong>Disclaimer:</strong> Informational estimates based on published UK 2026/27 &amp; confirmed 2027/28 property tax guidance and England PRS Database rollout schedules. Not regulated tax, mortgage, or legal advice. Some partner links may earn a commission at no extra cost to you.</p>
       <p style="margin:0;">&copy; ${new Date().getFullYear()} ${esc(config.brand)}. 100% client-side calculations — zero cookies, zero data stored.</p>
@@ -268,6 +275,9 @@ function renderLayout({ title, description, canonicalPath, ldBlocks = [], body, 
   const canonicalUrl = `${siteUrl}${norm}`;
   const cfAnalytics = config.cloudflareAnalyticsToken
     ? `\n  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"${esc(config.cloudflareAnalyticsToken)}"}'></script>`
+    : "";
+  const skimlinksScript = config.skimlinksPublisherId
+    ? `\n<script defer src="https://s.skimresources.com/js/${esc(config.skimlinksPublisherId)}.skimlinks.js"></script>`
     : "";
   return `<!DOCTYPE html>
 <html lang="en-GB">
@@ -291,7 +301,7 @@ ${renderHeader()}
 ${body}
 </main>
 ${renderFooter()}
-<script type="module" src="${asset("assets/calculator.js")}"></script>
+<script type="module" src="${asset("assets/calculator.js")}"></script>${skimlinksScript}
 </body>
 </html>`;
 }
