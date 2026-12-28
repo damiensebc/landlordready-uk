@@ -54,6 +54,21 @@
   ],
   "affiliates": [
     {
+      "id": "caroola-accountancy-landlord",
+      "vertical": "accounting",
+      "name": "Caroola Accountancy",
+      "badge": "Dedicated UK accountant",
+      "priceNote": "Fixed monthly UK accountancy packages",
+      "bestFor": "Higher-rate landlords and SPV Limited Company owners needing dedicated UK tax filing, SA105 support, and Corporation Tax prep.",
+      "highlights": [
+        "UK accountancy for Ltd SPVs & property portfolios",
+        "Self Assessment (SA105) & Corporation Tax filing",
+        "MTD-ready digital record-keeping support"
+      ],
+      "url": "https://caroolaaccountancy.sjv.io/5k6233",
+      "affiliateNote": "LIVE Impact tracking link (£200 CPA per sale subscription)"
+    },
+    {
       "id": "simply-business-landlord",
       "vertical": "insurance",
       "name": "Simply Business Landlord Insurance",
