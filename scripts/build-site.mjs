@@ -40,6 +40,32 @@ const copyFile = (srcRel, dstRel) => {
   fs.copyFileSync(path.join(ROOT, srcRel), fullDst);
 };
 copyFile("src/assets/styles.css", "assets/styles.css");
+copyFile("src/assets/og-product.png", "assets/og-product.png");
+
+const buildDigitalOffer = ({ name, price, url, sku, currency = "GBP", country = "GB" }) => ({
+  "@type": "Offer",
+  name,
+  sku,
+  price: String(price),
+  priceCurrency: currency,
+  availability: "https://schema.org/InStock",
+  url,
+  shippingDetails: {
+    "@type": "OfferShippingDetails",
+    shippingRate: { "@type": "MonetaryAmount", value: "0", currency },
+    shippingDestination: { "@type": "DefinedRegion", addressCountry: country },
+    deliveryTime: {
+      "@type": "ShippingDeliveryTime",
+      handlingTime: { "@type": "QuantitativeValue", minValue: 0, maxValue: 0, unitCode: "DAY" },
+      transitTime: { "@type": "QuantitativeValue", minValue: 0, maxValue: 0, unitCode: "DAY" },
+    },
+  },
+  hasMerchantReturnPolicy: {
+    "@type": "MerchantReturnPolicy",
+    applicableCountry: country,
+    returnPolicyCategory: "https://schema.org/MerchantReturnNotPermitted",
+  },
+});
 copyFile("src/assets/calculator.js", "assets/calculator.js");
 copyFile("src/assets/audit.js", "assets/audit.js");
 copyFile("src/lib/landlordTaxEngine.mjs", "assets/landlordTaxEngine.mjs");
@@ -567,7 +593,22 @@ registerPage(
     description:
       "Unlimited-landlord white-label Excel trackers, PRS Database audit checklists & 5 ready-to-send landlord email templates for UK letting agents and property managers.",
     canonicalPath: "/letting-agents/",
-    ldBlocks: [{ "@context": "https://schema.org", "@type": "Product", name: config.packTier3Name, offers: { "@type": "Offer", price: String(config.packTier3LaunchPriceGbp), priceCurrency: "GBP" } }],
+    ldBlocks: [{
+      "@context": "https://schema.org",
+      "@type": "Product",
+      name: config.packTier3Name,
+      description: "Unlimited-landlord white-label Excel trackers, PRS Database audit checklists & 5 ready-to-send landlord email templates for UK letting agents and property managers.",
+      image: [`${siteUrl}/assets/og-product.png`],
+      sku: "LLREADY-AGENT-PACK",
+      brand: { "@type": "Brand", name: config.brand },
+      offers: buildDigitalOffer({
+        name: config.packTier3Name,
+        price: config.packTier3LaunchPriceGbp,
+        url: config.packTier3CheckoutUrl || config.payhipStoreUrl,
+        sku: "LLREADY-AGENT-PACK",
+        country: "GB",
+      }),
+    }],
     body: `<section class="hero hero-compact"><div class="container"><div class="eyebrow">B2B Unlimited-Client Licence</div><h1>White-Label 2027 Compliance Pack for Letting Agents</h1><p class="lead">Retain every managed landlord through the England PRS Database launch and April 2027 MTD/tax overhaul — rebrand our Excel trackers, checklists &amp; client emails in minutes.</p><div class="btn-row"><a class="btn btn-primary" href="${esc(config.packTier3CheckoutUrl)}" target="_blank" rel="noopener">Buy Practice Licence — £${config.packTier3LaunchPriceGbp} (RRP £${config.packTier3PriceGbp})</a></div></div></section>
 <section class="section"><div class="container"><div class="two-col"><div class="card"><h3 style="margin-top:0;">Unbranded Workbooks</h3><ul><li>Client PRS Database &amp; Cert Renewal Tracker (.xlsx)</li><li>Client Landlord SA105 &amp; 2027 Tax Planner (.xlsx)</li><li>Client Personal vs SPV Comparison Model (.xlsx)</li></ul></div><div class="card"><h3 style="margin-top:0;">Done-for-You Comms</h3><ul><li>5 ready-to-send landlord warning emails (Markdown/TXT)</li><li>Rebrandable HTML/PDF Compliance Checklist</li><li>Unlimited-client agency licence (.txt)</li></ul></div></div></div></section>`,
   }),
