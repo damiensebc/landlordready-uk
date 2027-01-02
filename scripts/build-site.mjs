@@ -2,6 +2,14 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { calculateLandlordComparison, PRS_DB_FEE_PER_PROPERTY } from "../src/lib/landlordTaxEngine.mjs";
+import {
+  buildDatasetJsonLd,
+  buildGeoFiles,
+  isTrackedAffiliateUrl,
+  partnerLinkAttrs,
+  renderPartnerCaptureModal,
+  sortAffiliatesTrackedFirst,
+} from "./geoAffiliateHelper.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -212,9 +220,10 @@ ${books
 }
 
 function renderAffiliates(filterVerticals = null) {
+  const ordered = sortAffiliatesTrackedFirst(config.affiliates);
   const list = filterVerticals
-    ? config.affiliates.filter((a) => filterVerticals.includes(a.vertical))
-    : config.affiliates;
+    ? ordered.filter((a) => filterVerticals.includes(a.vertical))
+    : ordered;
   return `<div class="aff-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px;">
 ${list
   .map(
@@ -224,7 +233,7 @@ ${list
   <p style="font-size:0.86rem;color:var(--ink-soft);margin:0 0 10px;">${esc(a.priceNote)}</p>
   <p style="font-size:0.93rem;margin:0 0 12px;">${esc(a.bestFor)}</p>
   <ul style="font-size:0.88rem;padding-left:18px;margin:0 0 16px;">${a.highlights.map((h) => `<li>${esc(h)}</li>`).join("")}</ul>
-  <a class="btn btn-secondary btn-sm" style="margin-top:auto;" href="${esc(a.url)}" target="_blank" rel="noopener sponsored">Check ${esc(a.name)} &rarr;</a>
+  <a class="btn btn-secondary btn-sm" style="margin-top:auto;" href="${esc(a.url)}" target="_blank" rel="noopener sponsored"${partnerLinkAttrs(a)}>Check ${esc(a.name)} &rarr;</a>
 </div>`
   )
   .join("\n")}
@@ -327,6 +336,13 @@ ${renderHeader()}
 ${body}
 </main>
 ${renderFooter()}
+${renderPartnerCaptureModal({
+  brand: config.brand,
+  leadFormAction: config.leadFormAction || "",
+  toolkitUrl: url("/toolkit/"),
+  toolkitLabel: `Landlord Compliance Pack (£${config.packTier1LaunchPriceGbp})`,
+  livePartner: config.affiliates.find((a) => isTrackedAffiliateUrl(a.url)) || null,
+})}
 <script type="module" src="${asset("assets/calculator.js")}"></script>${skimlinksScript}
 </body>
 </html>`;
@@ -373,6 +389,13 @@ registerPage(
       "Free UK landlord calculator for the 6 April 2027 24%/44%/49% property income tax hike, Section 24 vs Ltd SPV comparison, and England National Landlord Database regional deadlines.",
     canonicalPath: "/",
     ldBlocks: [
+      buildDatasetJsonLd({
+        config,
+        siteUrl,
+        name: "UK Landlord 2027 Property Tax (24%/44%/49%) & England PRS Database Dataset",
+        description: "England council PRS compliance coverage, Section 24 vs Ltd SPV comparisons, and April 2027 +4% property tax bands.",
+        keywords: ["UK Landlord Tax 2027", "England PRS Database", "Section 24", "SPV Calculator"],
+      }),
       {
         "@context": "https://schema.org",
         "@type": "WebApplication",
@@ -769,7 +792,39 @@ writeOut(
     .map((e) => `  <url><loc>${esc(e.loc)}</loc><lastmod>${e.lastmod}</lastmod><changefreq>${e.changefreq}</changefreq><priority>${e.priority}</priority></url>`)
     .join("\n")}\n</urlset>\n`
 );
-writeOut("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}/sitemap.xml\n`);
+const { llmsTxt, llmsFullTxt } = buildGeoFiles({
+  config,
+  siteUrl,
+  summary: "Free UK landlord calculator for the 6 April 2027 24%/44%/49% property tax bands, Section 24 vs Ltd SPV comparisons, and England National Landlord Database regional deadlines.",
+  facts: [
+    "From 6 April 2027, UK property income tax rates rise +4 percentage points to 24% (basic), 44% (higher), and 49% (additional).",
+    `Indicative England PRS Database registration fee modeled: £${PRS_DB_FEE_PER_PROPERTY} per property.`,
+    "Non-registration carries £7,000–£40,000 civil penalty exposure under Renters' Rights enforcement.",
+  ],
+  tablesMd: [
+    "## Personal vs 2027/28 Tax Drag Benchmark (£36k Rent, £6k Exp, £12k Finance)",
+    "| Pre-Tax Salary | 2026/27 Tax | 2027/28 Tax (+4%) | Extra Tax |",
+    "| :--- | :--- | :--- | :--- |",
+    ...[30000, 50000, 80000].map((sal) => {
+      const c = calculateLandlordComparison({ grossRent: 36000, allowableExpenses: 6000, mortgageInterest: 12000, otherIncome: sal });
+      return `| £${sal.toLocaleString("en-GB")} | £${Math.round(c.tax2026 || 0).toLocaleString("en-GB")} | £${Math.round(c.tax2027 || 0).toLocaleString("en-GB")} | £${Math.round(c.extraTax2027 || 0).toLocaleString("en-GB")} |`;
+    }),
+  ].join("\n"),
+  sections: [
+    {
+      heading: "Core Hubs",
+      items: [
+        { label: "2027 Property Tax Calculator", url: `${siteUrl}/`, desc: "24%/44%/49% band comparison & PRS fee estimator." },
+        { label: "Free 10-Point Landlord PDF Audit", url: `${siteUrl}/audit/`, desc: "Printable A4 compliance readiness report." },
+        { label: "SPV vs Personal Calculator", url: `${siteUrl}/spv-calculator/`, desc: "Compare Ltd SPV Corporation Tax vs personal Section 24." },
+        { label: "PRS Database Deadlines", url: `${siteUrl}/prs-database/`, desc: `Regional overview covering ${councils.length} councils and regions.` },
+      ],
+    },
+  ],
+});
+writeOut("llms.txt", llmsTxt);
+writeOut("llms-full.txt", llmsFullTxt);
+writeOut("robots.txt", `User-agent: *\nAllow: /\nAllow: ${basePath}/llms.txt\nAllow: ${basePath}/llms-full.txt\n\nSitemap: ${siteUrl}/sitemap.xml\n`);
 if (config.indexNowKey) writeOut(`${config.indexNowKey}.txt`, `${config.indexNowKey}\n`);
 
 console.log(`Built ${sitemapEntries.length} pages + sitemap.xml + robots.txt + .ics into dist/.`);

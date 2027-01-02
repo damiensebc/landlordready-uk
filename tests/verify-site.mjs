@@ -70,6 +70,8 @@ else {
 }
 
 if (!fs.existsSync(path.join(DIST, "robots.txt"))) errors.push("Missing robots.txt");
+if (!fs.existsSync(path.join(DIST, "llms.txt"))) errors.push("Missing llms.txt");
+if (!fs.existsSync(path.join(DIST, "llms-full.txt"))) errors.push("Missing llms-full.txt");
 if (!fs.existsSync(path.join(DIST, "downloads", "uk-landlord-2027-deadlines.ics"))) errors.push("Missing .ics calendar");
 
 for (const asset of ["styles.css", "calculator.js", "landlordTaxEngine.mjs"]) {
